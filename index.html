@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Sharma's HealthCare Clinic | Sector 116-117, Noida</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v6.4.2/css/all.css" media="print" onload="this.media='all'; this.onload=null;" />
+  <style>
+    /* ===== RESET & ROOT ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --sky-deep:  #0077b6;
+      --sky-mid:   #0096c7;
+      --sky-light: #48cae4;
+      --sky-pale:  #ade8f4;
+      --sky-mist:  #e8f7fc;
+      --white:     #ffffff;
+      --gold:      #f4a261;
+      --gold-light:#ffd6a5;
+      --text:      #1a2e3b;
+      --text-mid:  #3d5a73;
+      --text-soft: #6b8fa8;
+      --border:    #cde8f4;
+      --shadow:    0 4px 24px rgba(0,119,182,.10);
+      --shadow-lg: 0 12px 48px rgba(0,119,182,.16);
+      --radius:    14px;
+      --nav-h:     74px;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--text);
+      background: var(--white);
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; display: block; }
+    section { padding: 80px 0; }
+
+    /* ===== UTILS ===== */
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--sky-pale);
+      color: var(--sky-deep);
+      font-size: .75rem;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 16px;
+      border-radius: 20px;
+      margin-bottom: 12px;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 3vw, 2.4rem);
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.25;
+      margin-bottom: 14px;
+    }
+    .section-title span { color: var(--sky-deep); }
+    .section-sub {
+      font-size: .97rem;
+      color: var(--text-soft);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 30px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: .92rem;
+      cursor: pointer;
+      border: none;
+      transition: all .25s;
+    }
+    .btn-primary {
+      background: var(--sky-deep);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--sky-mid); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,119,182,.3); }
+    .btn-outline {
+      background: transparent;
+      color: var(--sky-deep);
+      border: 2px solid var(--sky-deep);
+    }
+    .btn-outline:hover { background: var(--sky-deep); color: #fff; transform: translateY(-2px); }
+    .btn-whatsapp {
+      background: #25d366;
+      color: #fff;
+    }
+    .btn-whatsapp:hover { background: #1ebe5c; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,.3); }
+
+    /* ===== MANDALA DECORATION ===== */
+    .mandala-decor {
+      position: absolute;
+      border-radius: 50%;
+      opacity: .06;
+      background: conic-gradient(from 0deg, var(--sky-deep), var(--sky-light), var(--sky-deep));
+      pointer-events: none;
+    }
+
+    /* ===== TOPBAR ===== */
+    .topbar {
+      background: var(--sky-deep);
+      color: #fff;
+      font-size: .8rem;
+      padding: 8px 0;
+    }
+    .topbar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .topbar a { color: #fff; opacity: .9; }
+    .topbar a:hover { opacity: 1; }
+    .topbar-left, .topbar-right { display: flex; align-items: center; gap: 18px; }
+    .topbar i { margin-right: 5px; }
+
+    /* ===== NAVBAR ===== */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.97);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      height: var(--nav-h);
+      box-shadow: 0 2px 16px rgba(0,119,182,.07);
+    }
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-icon {
+      width: 46px; height: 46px;
+      background: var(--sky-deep);
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff;
+      font-size: 1.3rem;
+      flex-shrink: 0;
+    }
+    .logo-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--sky-deep);
+      line-height: 1.1;
+    }
+    .logo-text p { font-size: .7rem; color: var(--text-soft); letter-spacing: .5px; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      list-style: none;
+    }
+    .nav-links li a {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-size: .87rem;
+      font-weight: 500;
+      color: var(--text-mid);
+      transition: all .2s;
+    }
+    .nav-links li a:hover, .nav-links li a.active {
+      background: var(--sky-mist);
+      color: var(--sky-deep);
+    }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
+    .nav-wa {
+      display: flex; align-items: center; gap: 6px;
+      background: #25d366;
+      color: #fff;
+      padding: 9px 18px;
+      border-radius: 50px;
+      font-size: .83rem;
+      font-weight: 600;
+      transition: all .2s;
+    }
+    .nav-wa:hover { background: #1ebe5c; transform: translateY(-1px); }
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .hamburger span {
+      width: 24px; height: 2px;
+      background: var(--sky-deep);
+      border-radius: 2px;
+      transition: all .3s;
+    }
+
+    /* ===== HERO ===== */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(135deg, var(--sky-mist) 0%, #fff 50%, var(--sky-pale) 100%);
+      padding: 80px 0 60px;
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 20% 50%, rgba(0,150,199,.08) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(72,202,228,.12) 0%, transparent 40%);
+    }
+    /* Geometric Indian pattern overlay */
+    .hero-pattern {
+      position: absolute;
+      right: 0; top: 0;
+      width: 55%;
+      height: 100%;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(0,119,182,.03) 0px, rgba(0,119,182,.03) 1px, transparent 1px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(0,119,182,.03) 0px, rgba(0,119,182,.03) 1px, transparent 1px, transparent 20px);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,119,182,.08);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 6px 16px;
+      font-size: .78rem;
+      color: var(--sky-deep);
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    .hero-badge span { width: 7px; height: 7px; border-radius: 50%; background: #25d366; }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 4vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.18;
+      margin-bottom: 20px;
+    }
+    .hero-title em {
+      font-style: italic;
+      color: var(--sky-deep);
+    }
+    .hero-desc {
+      font-size: 1rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin-bottom: 32px;
+      max-width: 480px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 40px; }
+    .hero-stats {
+      display: flex;
+      gap: 32px;
+      flex-wrap: wrap;
+    }
+    .stat-item { text-align: center; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--sky-deep);
+      line-height: 1;
+    }
+    .stat-label { font-size: .75rem; color: var(--text-soft); margin-top: 3px; }
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+    .hero-card {
+      background: #fff;
+      border-radius: 24px;
+      padding: 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      max-width: 380px;
+      width: 100%;
+      position: relative;
+    }
+    .hero-card::before {
+      content: '';
+      position: absolute;
+      top: -2px; left: -2px; right: -2px; bottom: -2px;
+      border-radius: 26px;
+      background: linear-gradient(135deg, var(--sky-light), transparent, var(--sky-pale));
+      z-index: -1;
+    }
+    .doc-profile {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .doc-avatar {
+      width: 72px; height: 72px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--sky-deep), var(--sky-light));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.8rem;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 4px 16px rgba(0,119,182,.25);
+    }
+    .doc-info h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .doc-info p { font-size: .8rem; color: var(--text-soft); margin-top: 2px; }
+    .doc-stars { color: #f4a261; font-size: .85rem; margin-top: 4px; }
+    .clinic-info-list { list-style: none; }
+    .clinic-info-list li {
+      display: flex; align-items: center; gap: 10px;
+      padding: 7px 0;
+      font-size: .87rem;
+      color: var(--text-mid);
+      border-bottom: 1px dashed var(--border);
+    }
+    .clinic-info-list li:last-child { border: none; }
+    .clinic-info-list i { color: var(--sky-deep); width: 18px; text-align: center; }
+    .floating-badge {
+      position: absolute;
+      background: #fff;
+      border-radius: 12px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--sky-deep);
+      display: flex; align-items: center; gap: 7px;
+      animation: float 3s ease-in-out infinite;
+    }
+    .floating-badge.f1 { top: -16px; right: -16px; }
+    .floating-badge.f2 { bottom: -12px; left: -12px; }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* ===== SERVICES ===== */
+    #services { background: var(--sky-mist); }
+    .services-header { text-align: center; margin-bottom: 50px; }
+    .services-header .section-sub { margin: 0 auto; }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 20px;
+    }
+    .service-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      border: 1px solid var(--border);
+      transition: all .3s;
+      cursor: default;
+      position: relative;
+      overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 4px; height: 100%;
+      background: linear-gradient(180deg, var(--sky-deep), var(--sky-light));
+      opacity: 0;
+      transition: opacity .3s;
+    }
+    .service-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); border-color: var(--sky-pale); }
+    .service-card:hover::before { opacity: 1; }
+    .svc-icon {
+      width: 52px; height: 52px;
+      border-radius: 12px;
+      background: var(--sky-mist);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem;
+      margin-bottom: 16px;
+      transition: all .3s;
+    }
+    .service-card:hover .svc-icon { background: var(--sky-deep); color: #fff; }
+    .svc-title { font-weight: 600; font-size: .97rem; margin-bottom: 6px; }
+    .svc-desc { font-size: .82rem; color: var(--text-soft); line-height: 1.6; }
+
+    /* ===== ABOUT ===== */
+    #about {
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about-image-block { position: relative; }
+    .about-img-main {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      background: linear-gradient(135deg, var(--sky-deep) 0%, var(--sky-light) 100%);
+      height: 420px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 6rem;
+      color: rgba(255,255,255,.35);
+      position: relative;
+    }
+    .about-img-main img {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+      border-radius: 20px;
+    }
+    .about-exp-badge {
+      position: absolute;
+      bottom: -18px; right: -18px;
+      background: var(--sky-deep);
+      color: #fff;
+      border-radius: 16px;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+    .about-exp-badge .num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      font-weight: 700;
+      line-height: 1;
+    }
+    .about-exp-badge .lbl { font-size: .72rem; opacity: .85; margin-top: 3px; }
+    .about-content { }
+    .about-features {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin: 28px 0 32px;
+    }
+    .af-item {
+      display: flex; align-items: flex-start; gap: 10px;
+    }
+    .af-icon {
+      width: 36px; height: 36px; flex-shrink: 0;
+      background: var(--sky-mist);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sky-deep);
+      font-size: .85rem;
+    }
+    .af-text h4 { font-size: .88rem; font-weight: 600; }
+    .af-text p { font-size: .78rem; color: var(--text-soft); margin-top: 2px; }
+
+    /* ===== YOUTUBE SECTION ===== */
+    #videos { background: var(--sky-mist); }
+    .videos-header { text-align: center; margin-bottom: 46px; }
+    .videos-header .section-sub { margin: 0 auto; }
+    .yt-carousel-wrap { position: relative; overflow: hidden; }
+    .yt-track {
+      display: flex;
+      gap: 24px;
+      transition: transform .45s cubic-bezier(.25,.46,.45,.94);
+    }
+    .yt-slide {
+      flex: 0 0 calc(33.333% - 16px);
+      min-width: 0;
+    }
+    .yt-thumb {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #111;
+      cursor: pointer;
+      aspect-ratio: 16/9;
+      box-shadow: var(--shadow);
+    }
+    .yt-thumb iframe {
+      width: 100%; height: 100%;
+      border: none;
+    }
+    /* Dummy YT card styles */
+    .yt-dummy {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .yt-dummy-bg {
+      position: absolute; inset: 0;
+      background-size: cover; background-position: center;
+      filter: brightness(0.55);
+    }
+    .yt-play-btn {
+      position: relative; z-index: 2;
+      width: 60px; height: 60px;
+      background: #ff0000;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,.5);
+      transition: transform .2s;
+    }
+    .yt-dummy:hover .yt-play-btn { transform: scale(1.12); }
+    .yt-play-btn svg { margin-left: 4px; }
+    .yt-dummy-label {
+      position: absolute; bottom: 12px; left: 12px; right: 12px;
+      z-index: 2; color: #fff;
+      font-size: .78rem; font-weight: 600;
+      text-shadow: 0 1px 4px rgba(0,0,0,.8);
+    }
+    .yt-dummy-duration {
+      position: absolute; bottom: 12px; right: 12px;
+      z-index: 2; color: #fff; font-size: .72rem;
+      background: rgba(0,0,0,.7); padding: 2px 6px; border-radius: 4px;
+    }
+    .yt-info { padding: 14px 0 0; }
+    .yt-info h4 { font-size: .92rem; font-weight: 600; margin-bottom: 4px; }
+    .yt-info p { font-size: .78rem; color: var(--text-soft); }
+    .carousel-nav {
+      display: flex; justify-content: center; align-items: center;
+      gap: 14px;
+      margin-top: 30px;
+    }
+    .c-btn {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      color: var(--sky-deep);
+      font-size: .9rem;
+      transition: all .2s;
+      box-shadow: var(--shadow);
+    }
+    .c-btn:hover { background: var(--sky-deep); color: #fff; }
+    .c-dots { display: flex; gap: 7px; }
+    .c-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--border);
+      cursor: pointer;
+      transition: all .2s;
+    }
+    .c-dot.active { background: var(--sky-deep); width: 22px; border-radius: 4px; }
+
+    /* ===== GALLERY ===== */
+    #gallery { background: #fff; }
+    .gallery-header { text-align: center; margin-bottom: 40px; }
+    .gallery-header .section-sub { margin: 0 auto; }
+    .gallery-controls {
+      display: flex; justify-content: center; gap: 12px;
+      margin-bottom: 30px; flex-wrap: wrap;
+    }
+    .g-filter {
+      padding: 7px 20px;
+      border-radius: 50px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-size: .82rem;
+      font-weight: 500;
+      cursor: pointer;
+      color: var(--text-mid);
+      transition: all .2s;
+    }
+    .g-filter.active, .g-filter:hover {
+      background: var(--sky-deep); color: #fff; border-color: var(--sky-deep);
+    }
+    .gallery-carousel-wrap { position: relative; overflow: hidden; }
+    .gallery-track {
+      display: flex; gap: 18px;
+      transition: transform .45s cubic-bezier(.25,.46,.45,.94);
+    }
+    .gallery-slide {
+      flex: 0 0 calc(25% - 14px);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      position: relative;
+    }
+    .gallery-slide img {
+      width: 100%; height: 220px; object-fit: cover;
+      transition: transform .4s;
+    }
+    .gallery-slide:hover img { transform: scale(1.07); }
+    .gallery-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,119,182,.7), transparent);
+      opacity: 0;
+      transition: opacity .3s;
+      display: flex; align-items: flex-end;
+      padding: 14px;
+      color: #fff;
+      font-size: .82rem;
+      font-weight: 500;
+    }
+    .gallery-slide:hover .gallery-overlay { opacity: 1; }
+    .gallery-add-all {
+      display: flex; justify-content: center;
+      margin-top: 28px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed; inset: 0;
+      background: rgba(0,0,0,.92);
+      z-index: 9999;
+      display: none; align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-img { max-width: 90vw; max-height: 85vh; border-radius: 8px; object-fit: contain; }
+    .lightbox-close {
+      position: absolute; top: 20px; right: 24px;
+      color: #fff; font-size: 2rem; cursor: pointer;
+    }
+    .lightbox-prev, .lightbox-next {
+      position: absolute;
+      top: 50%; transform: translateY(-50%);
+      color: #fff; font-size: 2rem; cursor: pointer;
+      background: rgba(255,255,255,.1);
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s;
+    }
+    .lightbox-prev:hover, .lightbox-next:hover { background: rgba(255,255,255,.25); }
+    .lightbox-prev { left: 20px; }
+    .lightbox-next { right: 20px; }
+
+    /* ===== TESTIMONIALS ===== */
+    #testimonials { background: linear-gradient(135deg, var(--sky-deep) 0%, var(--sky-mid) 100%); color: #fff; }
+    .testi-header { text-align: center; margin-bottom: 46px; }
+    .testi-header .section-tag { background: rgba(255,255,255,.2); color: #fff; }
+    .testi-header .section-title { color: #fff; }
+    .testi-header .section-sub { color: rgba(255,255,255,.75); margin: 0 auto; }
+    .testi-carousel-wrap { position: relative; overflow: hidden; }
+    .testi-track {
+      display: flex; gap: 24px;
+      transition: transform .45s cubic-bezier(.25,.46,.45,.94);
+    }
+    .testi-slide { flex: 0 0 calc(33.333% - 16px); min-width: 0; }
+    .testi-card {
+      background: rgba(255,255,255,.12);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .testi-stars { color: var(--gold-light); font-size: .9rem; margin-bottom: 14px; }
+    .testi-text {
+      font-size: .9rem;
+      line-height: 1.75;
+      color: rgba(255,255,255,.9);
+      margin-bottom: 20px;
+      font-style: italic;
+    }
+    .testi-author {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .testi-avatar {
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.25);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .testi-name { font-weight: 600; font-size: .9rem; }
+    .testi-loc { font-size: .76rem; opacity: .7; margin-top: 1px; }
+    .testi-nav .c-btn { background: rgba(255,255,255,.15); border-color: rgba(255,255,255,.3); color: #fff; }
+    .testi-nav .c-btn:hover { background: rgba(255,255,255,.35); }
+    .testi-nav .c-dot { background: rgba(255,255,255,.3); }
+    .testi-nav .c-dot.active { background: #fff; }
+
+    /* ===== BOOKING ===== */
+    #booking {
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 56px;
+      align-items: start;
+    }
+    .booking-info h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.7rem, 2.5vw, 2.2rem);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    .booking-info p {
+      color: var(--text-soft);
+      font-size: .93rem;
+      line-height: 1.7;
+      margin-bottom: 28px;
+    }
+    .contact-items { list-style: none; }
+    .contact-items li {
+      display: flex; align-items: center; gap: 14px;
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .contact-items li:last-child { border: none; }
+    .ci-icon {
+      width: 42px; height: 42px; flex-shrink: 0;
+      background: var(--sky-mist);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--sky-deep);
+    }
+    .ci-label { font-size: .75rem; color: var(--text-soft); }
+    .ci-val { font-size: .9rem; font-weight: 600; color: var(--text); margin-top: 1px; }
+    .timing-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .timing-item {
+      background: var(--sky-mist);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .timing-item .day { font-size: .78rem; color: var(--text-soft); }
+    .timing-item .time { font-size: .87rem; font-weight: 600; color: var(--sky-deep); margin-top: 2px; }
+    /* Form */
+    .booking-form-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 36px 32px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+    .form-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label {
+      display: block;
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text-mid);
+      margin-bottom: 7px;
+    }
+    .form-group label span { color: red; }
+    .form-control {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .88rem;
+      color: var(--text);
+      transition: border-color .2s, box-shadow .2s;
+      outline: none;
+      background: #fff;
+    }
+    .form-control:focus {
+      border-color: var(--sky-light);
+      box-shadow: 0 0 0 3px rgba(0,119,182,.08);
+    }
+    select.form-control { cursor: pointer; }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--sky-deep), var(--sky-mid));
+      color: #fff;
+      border: none;
+      border-radius: 50px;
+      font-family: 'Poppins', sans-serif;
+      font-size: .95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all .25s;
+      margin-top: 6px;
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .form-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(0,119,182,.3); }
+    .form-note {
+      text-align: center;
+      font-size: .75rem;
+      color: var(--text-soft);
+      margin-top: 10px;
+    }
+    .form-note i { color: #25d366; }
+
+    /* Success Message */
+    .success-msg {
+      display: none;
+      background: linear-gradient(135deg, #e8f7ec, #d4f5e2);
+      border: 1px solid #a8e6c1;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      text-align: center;
+      margin-top: 14px;
+    }
+    .success-msg.show { display: block; }
+    .success-msg h4 { color: #1a7a47; font-size: 1rem; margin-bottom: 6px; }
+    .success-msg p { font-size: .83rem; color: #2d8a58; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #0a1e2e;
+      color: rgba(255,255,255,.75);
+      padding-top: 64px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1.2fr;
+      gap: 40px;
+      padding-bottom: 48px;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .footer-brand {}
+    .footer-logo {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 16px;
+    }
+    .footer-logo .logo-icon { background: var(--sky-deep); }
+    .footer-logo .logo-text h1 { color: var(--sky-pale); }
+    .footer-logo .logo-text p { color: rgba(255,255,255,.4); }
+    .footer-brand p { font-size: .85rem; line-height: 1.7; max-width: 280px; }
+    .footer-social {
+      display: flex; gap: 10px; margin-top: 18px;
+    }
+    .footer-social a {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,.08);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: .85rem;
+      color: rgba(255,255,255,.7);
+      transition: all .2s;
+    }
+    .footer-social a:hover { background: var(--sky-deep); color: #fff; }
+    .footer-col h4 {
+      color: #fff;
+      font-size: .92rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+      position: relative;
+    }
+    .footer-col h4::after {
+      content: '';
+      position: absolute;
+      bottom: -6px; left: 0;
+      width: 28px; height: 2px;
+      background: var(--sky-deep);
+    }
+    .footer-links { list-style: none; }
+    .footer-links li { margin-bottom: 9px; }
+    .footer-links a {
+      font-size: .84rem;
+      color: rgba(255,255,255,.6);
+      transition: color .2s;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-links a:hover { color: var(--sky-pale); }
+    .footer-links i { font-size: .7rem; color: var(--sky-deep); }
+    .footer-contact-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      margin-bottom: 14px; font-size: .84rem;
+    }
+    .footer-contact-item i { color: var(--sky-deep); margin-top: 3px; flex-shrink: 0; }
+    .footer-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0;
+      font-size: .78rem;
+      flex-wrap: wrap; gap: 10px;
+    }
+    .footer-bottom a { color: var(--sky-pale); }
+
+    /* ===== FLOATING WA ===== */
+    .wa-float {
+      position: fixed;
+      bottom: 28px; right: 28px;
+      width: 58px; height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.6rem;
+      color: #fff;
+      box-shadow: 0 6px 24px rgba(37,211,102,.4);
+      z-index: 999;
+      cursor: pointer;
+      transition: all .2s;
+      text-decoration: none;
+    }
+    .wa-float:hover { transform: scale(1.1); }
+    .wa-float::before {
+      content: '';
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: rgba(37,211,102,.25);
+      animation: pulse 2s ease-in-out infinite;
+    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.2); opacity: 0; } }
+
+    /* ===== MOBILE NAV ===== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      padding: 16px 20px 20px;
+      z-index: 999;
+      box-shadow: var(--shadow-lg);
+      animation: slideDown .25s ease;
+    }
+    @keyframes slideDown { from { transform: translateY(-10px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+    .mobile-nav.open { display: block; }
+    .mobile-nav ul { list-style: none; }
+    .mobile-nav ul li { border-bottom: 1px solid var(--border); }
+    .mobile-nav ul li a {
+      display: block; padding: 12px 8px;
+      font-size: .9rem; font-weight: 500;
+      color: var(--text-mid);
+    }
+    .mobile-nav ul li a:hover { color: var(--sky-deep); }
+    .mobile-nav .mob-cta { margin-top: 14px; display: flex; gap: 10px; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 1024px) {
+      .hero-content { gap: 30px; }
+      .yt-slide { flex: 0 0 calc(50% - 12px); }
+      .gallery-slide { flex: 0 0 calc(33.333% - 12px); }
+      .testi-slide { flex: 0 0 calc(50% - 12px); }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .nav-links, .nav-cta { display: none; }
+      .hamburger { display: flex; }
+      .hero-content { grid-template-columns: 1fr; text-align: center; }
+      .hero-actions { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-image-block { display: none; }
+      .booking-grid { grid-template-columns: 1fr; }
+      .booking-info { display: none; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .yt-slide { flex: 0 0 calc(100% - 0px); }
+      .gallery-slide { flex: 0 0 calc(50% - 9px); }
+      .testi-slide { flex: 0 0 calc(100%); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .topbar-left { display: none; }
+      section { padding: 56px 0; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .services-grid { grid-template-columns: 1fr; }
+      .gallery-slide { flex: 0 0 calc(100%); }
+      .footer-bottom { flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="container">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <a href="tel:+911234567890"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>+91 98765 43210</a>
+        <a href="mailto:drsharma@gmail.com"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>drsharma@clinicmail.com</a>
+      </div>
+      <div class="topbar-right">
+        <span><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg> Mon-Sat: 9AM–9PM | Sun: 10AM–2PM</span>
+        <a href="https://wa.me/919876543210" target="_blank"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <div class="nav-logo">
+        <div class="logo-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-5h2v5zm0-7h-2V7h2v2z" fill="white"/>
+            <path d="M11 8h2v3h3v2h-3v3h-2v-3H8v-2h3z" fill="white"/>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Dr. R. K. Sharma</h1>
+          <p>MBBS · MD (General Medicine) · Noida</p>
+        </div>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#videos">Health Tips</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#testimonials">Reviews</a></li>
+        <li><a href="#booking">Appointment</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a class="nav-wa" href="https://wa.me/919876543210?text=Hello%20Doctor%2C%20I%20need%20an%20appointment." target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg>
+          Chat on WhatsApp
+        </a>
+      </div>
+      <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <ul>
+    <li><a href="#hero" onclick="toggleMenu()">Home</a></li>
+    <li><a href="#about" onclick="toggleMenu()">About Doctor</a></li>
+    <li><a href="#services" onclick="toggleMenu()">Services</a></li>
+    <li><a href="#videos" onclick="toggleMenu()">Health Tips</a></li>
+    <li><a href="#gallery" onclick="toggleMenu()">Gallery</a></li>
+    <li><a href="#testimonials" onclick="toggleMenu()">Patient Reviews</a></li>
+    <li><a href="#booking" onclick="toggleMenu()">Book Appointment</a></li>
+  </ul>
+  <div class="mob-cta">
+    <a class="btn btn-primary" href="#booking" onclick="toggleMenu()"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-3-7h-3v-3h-2v3H8v2h3v3h2v-3h3v-2z"/></svg> Book Appointment</a>
+    <a class="btn btn-whatsapp" href="https://wa.me/919876543210" target="_blank"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> WhatsApp</a>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-pattern"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span></span> Available for Consultation Today
+        </div>
+        <h1 class="hero-title">
+          Trusted Healthcare<br>in <em>Noida's</em> Heart
+        </h1>
+        <p class="hero-desc">
+          Comprehensive medical care for diabetes, fever, dengue, infections, and chronic illnesses — serving Sector 116 &amp; 117, Noida with compassion, expertise, and modern diagnostics.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn btn-primary"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-7-8.5l-2.5 2.5-1-1-1.5 1.5 2.5 2.5 4-4-1.5-1.5z"/></svg> Book Appointment</a>
+          <a href="https://wa.me/919876543210?text=Hello%20Doctor%2C%20I%20need%20consultation." target="_blank" class="btn btn-whatsapp"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> WhatsApp Now</a>
+          <a href="#services" class="btn btn-outline">Our Services</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item"><div class="stat-num">15+</div><div class="stat-label">Years Experience</div></div>
+          <div class="stat-item"><div class="stat-num">8,000+</div><div class="stat-label">Patients Treated</div></div>
+          <div class="stat-item"><div class="stat-num">4.9★</div><div class="stat-label">Google Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="hero-card">
+          <div class="doc-profile">
+            <div class="doc-avatar">
+              <svg width="36" height="36" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 12c2.7 0 4.8-2.1 4.8-4.8S14.7 2.4 12 2.4 7.2 4.5 7.2 7.2 9.3 12 12 12zm0 2.4c-3.2 0-9.6 1.6-9.6 4.8v2.4h19.2v-2.4c0-3.2-6.4-4.8-9.6-4.8z"/>
+              </svg>
+            </div>
+            <div class="doc-info">
+              <h3>Dr. R. K. Sharma</h3>
+              <p>MBBS, MD (General Medicine)</p>
+              <div class="doc-stars">★★★★★ <small style="color:var(--text-soft)">4.9 / 5.0</small></div>
+            </div>
+          </div>
+          <ul class="clinic-info-list">
+            <li><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg> Sector 116 &amp; 117, Noida, UP</li>
+            <li><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg> +91 98765 43210</li>
+            <li><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg> Mon–Sat: 9AM – 9PM</li>
+            <li><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm-1 9h-2v2H9v-2H7v-2h2V7h2v2h2v2zm-1-6V3.5L17.5 9H12z"/></svg> Diabetes &amp; Chronic Disease Specialist</li>
+            <li><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3h2v2h2v2h-2v2h-2v-2H8V8h2V6zm-5 9v-1c0-1.33 2.67-2 4-2s4 .67 4 2v1H7z"/></svg> General Medicine · Geriatric Care</li>
+          </ul>
+        </div>
+        <div class="floating-badge f1"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L9 9H1l6.5 4.7L5 22l7-5 7 5-2.5-8.3L22 9h-8z"/></svg> MBBS · MD Certified</div>
+        <div class="floating-badge f2"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg> 15+ Yrs Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="container">
+    <div class="services-header">
+      <span class="section-tag">What We Treat</span>
+      <h2 class="section-title">Our Medical <span>Services</span></h2>
+      <p class="section-sub">From routine health checkups to specialist chronic disease management — comprehensive care under one roof in Noida.</p>
+    </div>
+    <div class="services-grid" id="servicesGrid">
+      <!-- Services injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image-block">
+        <div class="about-img-main">
+          <img src="https://picsum.photos/seed/docabout/500/420" alt="Dr. Sharma Clinic" />
+        </div>
+        <div class="about-exp-badge">
+          <div class="num">15+</div>
+          <div class="lbl">Years of<br>Excellence</div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag">About The Doctor</span>
+        <h2 class="section-title">Dedicated to Your <span>Health & Wellbeing</span></h2>
+        <p style="color:var(--text-soft);line-height:1.75;font-size:.95rem;margin-bottom:10px;">
+          Dr. R. K. Sharma is a highly experienced General Medicine specialist with over 15 years of practice in Noida. Holding an MBBS and MD in General Medicine, Dr. Sharma brings deep expertise in diabetes management, tropical diseases like dengue &amp; malaria, and chronic illness care.
+        </p>
+        <p style="color:var(--text-soft);line-height:1.75;font-size:.95rem;">
+          With a patient-first approach rooted in Indian values of <em>seva</em> (service), the clinic provides affordable, accessible, and high-quality healthcare to families across Sector 116–117, Noida and neighbouring areas.
+        </p>
+        <div class="about-features">
+          <div class="af-item">
+            <div class="af-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 10.7L8.4 9.3l1.4-1.4 1.4 1.4-1.4 1.4zM5 19h14v2H5v-2zm12-8c0 2.2-1.2 4-3 5V19H10v-3c-1.8-1-3-2.8-3-5 0-3.3 2.7-6 6-6s4 2.7 4 6zM7 8l1.4 1.4L9.8 8 8.4 6.6 7 8zm5-5c-4.4 0-8 3.6-8 8 0 2.8 1.5 5.3 3.7 6.7V20c0 .6.4 1 1 1h6.6c.6 0 1-.4 1-1v-2.3c2.2-1.4 3.7-3.9 3.7-6.7 0-4.4-3.6-8-8-8z"/></svg></div>
+            <div class="af-text"><h4>Modern Diagnostics</h4><p>Latest equipment for accurate diagnosis</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35zM7 11H5v2h2v2h2v-2h2v-2H9V9H7v2z"/></svg></div>
+            <div class="af-text"><h4>Preventive Care</h4><p>Early detection &amp; lifestyle guidance</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M4.22 11.29l6.29-6.29a4 4 0 015.66 5.66l-6.29 6.29a4 4 0 01-5.66-5.66zm8.49 8.49a4 4 0 005.66-5.66l-1.41 1.41a2 2 0 01-2.83 2.83l-1.42 1.42zm-2.83 0l1.42-1.42a2 2 0 01-2.83-2.83l-1.41-1.41a4 4 0 005.66 5.66l-2.84 2.84v-3z"/></svg></div>
+            <div class="af-text"><h4>Chronic Management</h4><p>Long-term diabetes &amp; metabolic care</p></div>
+          </div>
+          <div class="af-item">
+            <div class="af-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+            <div class="af-text"><h4>Family Medicine</h4><p>All ages — from children to elderly</p></div>
+          </div>
+        </div>
+        <div style="display:flex;gap:14px;flex-wrap:wrap;">
+          <a href="#booking" class="btn btn-primary"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-3-7h-3v-3h-2v3H8v2h3v3h2v-3h3v-2z"/></svg> Book Appointment</a>
+          <a href="https://wa.me/919876543210" target="_blank" class="btn btn-whatsapp"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Quick Consult</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- YOUTUBE VIDEOS -->
+<section id="videos">
+  <div class="container">
+    <div class="videos-header">
+      <span class="section-tag">Health Tips</span>
+      <h2 class="section-title">Watch &amp; <span>Learn</span></h2>
+      <p class="section-sub">Dr. Sharma shares expert health advice, preventive care tips, and disease awareness videos to help you live healthier.</p>
+    </div>
+    <div class="yt-carousel-wrap">
+      <div class="yt-track" id="ytTrack">
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/diabetes/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">8:24</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>Diabetes Management Tips</h4><p>Control your blood sugar naturally at home</p></div>
+        </div>
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/dengue/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">6:15</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>Dengue – Prevention &amp; Cure</h4><p>How to stay safe during dengue season</p></div>
+        </div>
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/fever/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">5:42</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>Fever – When to See a Doctor</h4><p>Understanding fever &amp; when it's serious</p></div>
+        </div>
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/obesity/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">11:08</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>Obesity &amp; Weight Management</h4><p>Evidence-based approach to healthy weight</p></div>
+        </div>
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/tb/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">7:30</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>Tuberculosis – Signs &amp; Treatment</h4><p>Early detection saves lives</p></div>
+        </div>
+        <div class="yt-slide">
+          <div class="yt-thumb">
+            <div class="yt-dummy">
+              <div class="yt-dummy-bg" style="background-image:url('https://picsum.photos/seed/ibs/600/340')"></div>
+              <div class="yt-play-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M8 5v14l11-7z"/></svg></div>
+              <div class="yt-dummy-duration">9:55</div>
+            </div>
+          </div>
+          <div class="yt-info"><h4>IBS – Managing Gut Health</h4><p>Diet &amp; lifestyle tips for IBS relief</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="carousel-nav" id="ytNav">
+      <button class="c-btn" id="ytPrev" onclick="ytMove(-1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></button>
+      <div class="c-dots" id="ytDots"></div>
+      <button class="c-btn" id="ytNext" onclick="ytMove(1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="container">
+    <div class="gallery-header">
+      <span class="section-tag">Clinic Gallery</span>
+      <h2 class="section-title">Our Clinic &amp; <span>Facilities</span></h2>
+      <p class="section-sub">A glimpse into our modern, hygienic, and welcoming clinic environment in Noida.</p>
+    </div>
+    <div class="gallery-controls" id="galleryFilters">
+      <button class="g-filter active" data-cat="all">All Photos</button>
+      <button class="g-filter" data-cat="clinic">Clinic</button>
+      <button class="g-filter" data-cat="equipment">Equipment</button>
+      <button class="g-filter" data-cat="team">Team</button>
+    </div>
+    <div class="gallery-carousel-wrap">
+      <div class="gallery-track" id="galleryTrack"></div>
+    </div>
+    <div class="carousel-nav" id="galleryNav">
+      <button class="c-btn" onclick="galMove(-1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></button>
+      <div class="c-dots" id="galDots"></div>
+      <button class="c-btn" onclick="galMove(1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button>
+    </div>
+    <div class="gallery-add-all">
+      <button class="btn btn-outline" onclick="viewAllImages()">
+        <svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M22 16V4c0-1.1-.9-2-2-2H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2zm-11-4l2.03 2.71L16 11l4 5H8l3-4zM2 6v14c0 1.1.9 2 2 2h14v-2H4V6H2z"/></svg> View All Photos
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testi-header">
+      <span class="section-tag">Patient Reviews</span>
+      <h2 class="section-title">What Our <span style="color:var(--sky-pale)">Patients Say</span></h2>
+      <p class="section-sub">Real experiences from real patients — their health journey with Dr. R. K. Sharma.</p>
+    </div>
+    <div class="testi-carousel-wrap">
+      <div class="testi-track" id="testiTrack"></div>
+    </div>
+    <div class="carousel-nav testi-nav" id="testiNav">
+      <button class="c-btn" onclick="testiMove(-1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></button>
+      <div class="c-dots" id="testiDots"></div>
+      <button class="c-btn" onclick="testiMove(1)"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="container">
+    <div class="booking-grid">
+      <div class="booking-info">
+        <span class="section-tag">Book an Appointment</span>
+        <h2>Schedule Your <span style="color:var(--sky-deep)">Consultation</span></h2>
+        <p>Fill the form and we'll confirm your appointment via WhatsApp. Walk-ins also welcome during clinic hours.</p>
+        <ul class="contact-items">
+          <li>
+            <div class="ci-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg></div>
+            <div><div class="ci-label">Clinic Address</div><div class="ci-val">Sector 116 & Sector 117, Noida, Uttar Pradesh</div></div>
+          </li>
+          <li>
+            <div class="ci-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg></div>
+            <div><div class="ci-label">Phone / WhatsApp</div><div class="ci-val">+91 98765 43210</div></div>
+          </li>
+          <li>
+            <div class="ci-icon"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></div>
+            <div><div class="ci-label">Email</div><div class="ci-val">drsharma@clinicmail.com</div></div>
+          </li>
+        </ul>
+        <div class="timing-grid">
+          <div class="timing-item"><div class="day">Mon – Fri</div><div class="time">9:00 AM – 1:00 PM<br>5:00 PM – 9:00 PM</div></div>
+          <div class="timing-item"><div class="day">Saturday</div><div class="time">9:00 AM – 9:00 PM<br>(Continuous)</div></div>
+          <div class="timing-item"><div class="day">Sunday</div><div class="time">10:00 AM – 2:00 PM<br>(Morning Only)</div></div>
+          <div class="timing-item"><div class="day">Emergency</div><div class="time" style="color:#e63946">WhatsApp Us<br>Anytime</div></div>
+        </div>
+      </div>
+      <div class="booking-form-wrap">
+        <div class="booking-form-card">
+          <h3 class="form-title"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zm-3-7h-3v-3h-2v3H8v2h3v3h2v-3h3v-2z"/></svg>Appointment Enquiry</h3>
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <div class="form-row">
+              <div class="form-group">
+                <label>Full Name <span>*</span></label>
+                <input class="form-control" type="text" id="fname" placeholder="Your full name" required />
+              </div>
+              <div class="form-group">
+                <label>WhatsApp Number <span>*</span></label>
+                <input class="form-control" type="tel" id="fphone" placeholder="+91 XXXXX XXXXX" required />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Preferred Date <span>*</span></label>
+                <input class="form-control" type="date" id="fdate" required />
+              </div>
+              <div class="form-group">
+                <label>Preferred Time <span>*</span></label>
+                <select class="form-control" id="ftime" required>
+                  <option value="">Select Time Slot</option>
+                  <option>9:00 AM – 10:00 AM</option>
+                  <option>10:00 AM – 11:00 AM</option>
+                  <option>11:00 AM – 12:00 PM</option>
+                  <option>12:00 PM – 1:00 PM</option>
+                  <option>5:00 PM – 6:00 PM</option>
+                  <option>6:00 PM – 7:00 PM</option>
+                  <option>7:00 PM – 8:00 PM</option>
+                  <option>8:00 PM – 9:00 PM</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label>Concern / Service <span>*</span></label>
+              <select class="form-control" id="fservice" required>
+                <option value="">Select Service / Concern</option>
+                <option>Diabetes Diagnosis & Monitoring</option>
+                <option>Fever Treatment</option>
+                <option>Dengue</option>
+                <option>General Health Checkup</option>
+                <option>Malaria</option>
+                <option>Irritable Bowel Syndrome (IBS)</option>
+                <option>Headache Management</option>
+                <option>Constipation</option>
+                <option>Cold / Flu</option>
+                <option>Acute and Chronic Illness</option>
+                <option>Tuberculosis</option>
+                <option>Skin Allergies</option>
+                <option>Geriatric Healthcare</option>
+                <option>Abdominal Pain</option>
+                <option>Viral Fever</option>
+                <option>Obesity & Weight Management</option>
+                <option>Metabolic Disorder Management</option>
+                <option>Preventive Care & Diabetes Education</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Age &amp; Brief Symptoms (Optional)</label>
+              <textarea class="form-control" id="fnotes" rows="3" placeholder="e.g. 45 years, high blood sugar for 2 weeks..."></textarea>
+            </div>
+            <button type="submit" class="form-submit">
+              <svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> Submit & Get WhatsApp Confirmation
+            </button>
+            <p class="form-note"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg> A WhatsApp message with your booking details will be sent immediately after submission.</p>
+          </form>
+          <div class="success-msg" id="successMsg">
+            <h4><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg> Enquiry Submitted Successfully!</h4>
+            <p>Your appointment request has been sent via WhatsApp. Dr. Sharma's team will confirm your slot shortly. Please check your WhatsApp.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">
+          <div class="logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" fill="rgba(255,255,255,0.2)"/>
+              <path d="M11 8h2v3h3v2h-3v3h-2v-3H8v-2h3z" fill="white"/>
+            </svg>
+          </div>
+          <div class="logo-text">
+            <h1>Dr. R. K. Sharma</h1>
+            <p>MBBS · MD · Noida</p>
+          </div>
+        </div>
+        <p>Providing compassionate, expert healthcare to the families of Sector 116 &amp; 117, Noida since 2009. Your health is our highest calling.</p>
+        <div class="footer-social">
+          <a href="#" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"/></svg>
+          </a>
+          <a href="#" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="3"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="#" title="YouTube">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.54 6.42a2.78 2.78 0 00-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 00-1.95 1.96A29 29 0 001 12a29 29 0 00.46 5.58A2.78 2.78 0 003.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.4a2.78 2.78 0 001.95-1.95A29 29 0 0023 12a29 29 0 00-.46-5.58zM9.75 15.02V8.98L15.5 12l-5.75 3.02z"/></svg>
+          </a>
+          <a href="https://wa.me/919876543210" target="_blank" title="WhatsApp">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 1.5C6.201 1.5 1.5 6.201 1.5 12c0 1.856.486 3.6 1.337 5.107L1.5 22.5l5.529-1.322A10.456 10.456 0 0012 22.5c5.799 0 10.5-4.701 10.5-10.5S17.799 1.5 12 1.5z" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+          </a>
+          <a href="#" title="Google">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Our Services</h4>
+        <ul class="footer-links">
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Diabetes Management</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Fever &amp; Dengue</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> General Health Checkup</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Malaria Treatment</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> IBS &amp; Gut Health</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Geriatric Healthcare</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Tuberculosis</a></li>
+          <li><a href="#services"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Skin Allergies</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul class="footer-links">
+          <li><a href="#hero"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Home</a></li>
+          <li><a href="#about"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> About Doctor</a></li>
+          <li><a href="#videos"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Health Tips Videos</a></li>
+          <li><a href="#gallery"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Clinic Gallery</a></li>
+          <li><a href="#testimonials"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Patient Reviews</a></li>
+          <li><a href="#booking"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> Book Appointment</a></li>
+          <li><a href="https://wa.me/919876543210" target="_blank"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg> WhatsApp Consult</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact &amp; Timing</h4>
+        <div class="footer-contact-item"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg><span>Sector 116 &amp; Sector 117, Noida, Uttar Pradesh – 201301</span></div>
+        <div class="footer-contact-item"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><span>+91 98765 43210</span></div>
+        <div class="footer-contact-item"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/></svg><span>+91 98765 43210</span></div>
+        <div class="footer-contact-item"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg><span>drsharma@clinicmail.com</span></div>
+        <div class="footer-contact-item"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10 10-4.5 10-10S17.5 2 12 2zm.5 5v5.25l4.5 2.67-.75 1.23L11 13V7h1.5z"/></svg>
+          <span>Mon–Sat: 9 AM – 9 PM<br>Sun: 10 AM – 2 PM</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Dr. R. K. Sharma Healthcare Clinic. All rights reserved.</p>
+      <p>Designed with ❤️ for better health in Noida | <a href="#booking">Book Now</a></p>
+    </div>
+  </div>
+</footer>
+
+<!-- FLOATING WHATSAPP -->
+<a class="wa-float" href="https://wa.me/919876543210?text=Hello%20Doctor%2C%20I%20need%20a%20consultation." target="_blank" title="WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.48 2 2 6.48 2 12c0 1.77.46 3.43 1.27 4.88L2 22l5.27-1.25A9.955 9.955 0 0012 22c5.52 0 10-4.48 10-10S17.52 2 12 2z"/>
+  </svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <span class="lightbox-close" onclick="closeLightbox()">×</span>
+  <span class="lightbox-prev" onclick="lightboxNav(-1); event.stopPropagation()"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M15.41 16.59L10.83 12l4.58-4.59L14 6l-6 6 6 6z"/></svg></span>
+  <img class="lightbox-img" id="lightboxImg" src="" alt="Gallery" />
+  <span class="lightbox-next" onclick="lightboxNav(1); event.stopPropagation()"><svg style="display:inline;vertical-align:middle;width:1em;height:1em" viewBox="0 0 24 24" fill="currentColor"><path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6z"/></svg></span>
+</div>
+
+<script>
+/* ==============================
+   DATA
+============================== */
+const services = [
+  { icon:'🩸', title:'Diabetes Diagnosis & Monitoring', desc:'Blood glucose testing, HbA1c monitoring, and personalised diabetes plans in Sector 116, Noida.' },
+  { icon:'🌡️', title:'Fever Treatment', desc:'Expert evaluation and treatment of acute fever, viral fever, and fever of unknown origin.' },
+  { icon:'🦟', title:'Dengue Treatment', desc:'Rapid dengue testing, fluid management, and platelet monitoring in Sector 117, Noida.' },
+  { icon:'💓', title:'General Health Checkup', desc:'Complete health screening packages including blood tests, BP monitoring, and lifestyle assessment.' },
+  { icon:'🛡️', title:'Malaria', desc:'Malaria rapid tests, antimalarial therapy, and follow-up care with experienced physician.' },
+  { icon:'🫁', title:'Irritable Bowel Syndrome (IBS)', desc:'Gut health assessment, dietary counselling, and evidence-based IBS management plans.' },
+  { icon:'🧠', title:'Headache Management', desc:'Diagnosis of migraines, tension headaches and cluster headaches with effective treatment protocols.' },
+  { icon:'💊', title:'Constipation', desc:'Lifestyle, dietary, and medical interventions for chronic and acute constipation.' },
+  { icon:'🌬️', title:'Cold & Flu', desc:'Symptomatic relief, immune support, and prevention strategies for seasonal cold and flu.' },
+  { icon:'🏥', title:'Acute & Chronic Illness', desc:'Comprehensive care for both short-term infections and long-term chronic health conditions.' },
+  { icon:'💉', title:'Diabetes Treatment', desc:'Insulin management, oral hypoglycaemics, and holistic diabetes treatment programs.' },
+  { icon:'🫀', title:'Tuberculosis', desc:'TB diagnosis, DOTS therapy supervision, and complete TB management with follow-up care.' },
+  { icon:'🌿', title:'Skin Allergies', desc:'Evaluation and treatment of urticaria, contact dermatitis, atopic eczema and allergic reactions.' },
+  { icon:'👴', title:'Geriatric Healthcare', desc:'Specialised care for elderly patients — managing multiple chronic conditions with compassion.' },
+  { icon:'🫃', title:'Abdominal Pain', desc:'Diagnosis of causes — from simple gastritis to complex abdominal conditions.' },
+  { icon:'🦠', title:'Viral Fever', desc:'Identification and treatment of viral fevers with supportive care and monitoring.' },
+  { icon:'⚖️', title:'Obesity & Weight Management', desc:'BMI analysis, metabolic assessment, and personalised weight loss plans.' },
+  { icon:'🧬', title:'Metabolic Disorder Management', desc:'Thyroid disorders, lipid management, metabolic syndrome and comprehensive metabolic care.' },
+  { icon:'📋', title:'Preventive Care & Diabetes Education', desc:'Patient education programs, blood sugar awareness camps, and preventive health workshops.' },
+];
+
+const galleryImages = [
+  { url:'https://picsum.photos/seed/clinic1/500/340', label:'Reception Area', cat:'clinic' },
+  { url:'https://picsum.photos/seed/clinic2/500/340', label:'Consultation Room', cat:'clinic' },
+  { url:'https://picsum.photos/seed/equip1/500/340', label:'Diagnostic Equipment', cat:'equipment' },
+  { url:'https://picsum.photos/seed/lab1/500/340', label:'Blood Testing Lab', cat:'equipment' },
+  { url:'https://picsum.photos/seed/doctor1/500/340', label:'Patient Consultation', cat:'team' },
+  { url:'https://picsum.photos/seed/equip2/500/340', label:'ECG Machine', cat:'equipment' },
+  { url:'https://picsum.photos/seed/clinic3/500/340', label:'Waiting Area', cat:'clinic' },
+  { url:'https://picsum.photos/seed/team1/500/340', label:'Medical Team', cat:'team' },
+];
+
+const testimonials = [
+  { name:'Priya Sharma', loc:'Sector 116, Noida', text:'Dr. Sharma has been managing my father\'s diabetes for 3 years. His approach is thorough, patient, and the results have been remarkable. We feel very safe under his care.', stars:5, avatar:'👩' },
+  { name:'Rajesh Verma', loc:'Sector 117, Noida', text:'I had severe dengue last monsoon and Dr. Sharma\'s quick diagnosis and treatment saved me. The clinic staff is also extremely cooperative and the WhatsApp consultation is very convenient.', stars:5, avatar:'👨' },
+  { name:'Sunita Agarwal', loc:'Noida Extension', text:'Best doctor in the area for geriatric care. My mother is 78 and Dr. Sharma handles all her multiple conditions with great care and explains everything in simple terms.', stars:5, avatar:'👩‍🦳' },
+  { name:'Amit Kumar', loc:'Sector 116, Noida', text:'Excellent doctor! I had been struggling with IBS for months. After proper diagnosis and a customised diet and medication plan, I feel so much better. Highly recommend.', stars:5, avatar:'👨‍💼' },
+  { name:'Meena Tiwari', loc:'Sector 117, Noida', text:'Very affordable, very professional, and extremely knowledgeable. Dr. Sharma correctly diagnosed my thyroid disorder when other doctors had missed it. Truly dedicated physician.', stars:5, avatar:'👩‍🦰' },
+  { name:'Vivek Singh', loc:'Noida Sector 118', text:'I book appointments via WhatsApp and it\'s so easy. No long queues. The clinic is hygienic and modern. Dr. Sharma is always updated with the latest treatment methods.', stars:5, avatar:'🧔' },
+];
+
+/* ==============================
+   RENDER SERVICES
+============================== */
+(function renderServices() {
+  const grid = document.getElementById('servicesGrid');
+  services.forEach(s => {
+    grid.innerHTML += `
+      <div class="service-card">
+        <div class="svc-icon" style="font-size:1.6rem;line-height:1">${s.icon}</div>
+        <div class="svc-title">${s.title}</div>
+        <div class="svc-desc">${s.desc}</div>
+      </div>`;
+  });
+})();
+
+/* ==============================
+   GALLERY
+============================== */
+let galIdx = 0;
+let galImages = [...galleryImages];
+let lightboxIdx = 0;
+const GSLIDES = () => window.innerWidth < 480 ? 1 : window.innerWidth < 768 ? 2 : 4;
+
+function renderGallery(images) {
+  const track = document.getElementById('galleryTrack');
+  track.innerHTML = '';
+  images.forEach((img, i) => {
+    const slide = document.createElement('div');
+    slide.className = 'gallery-slide';
+    slide.innerHTML = `<img src="${img.url}" alt="${img.label}" loading="lazy" /><div class="gallery-overlay">${img.label}</div>`;
+    slide.onclick = () => openLightbox(i, images);
+    track.appendChild(slide);
+  });
+  galIdx = 0;
+  renderGalDots(images);
+  setGalTransform(images);
+}
+
+function renderGalDots(images) {
+  const dots = document.getElementById('galDots');
+  const pages = Math.ceil(images.length / GSLIDES());
+  dots.innerHTML = '';
+  for (let i = 0; i < pages; i++) {
+    dots.innerHTML += `<div class="c-dot ${i === 0 ? 'active' : ''}" onclick="galGoTo(${i})"></div>`;
+  }
+}
+
+function setGalTransform(images) {
+  const track = document.getElementById('galleryTrack');
+  const slides = track.querySelectorAll('.gallery-slide');
+  if (!slides.length) return;
+  const w = slides[0].offsetWidth + 18;
+  track.style.transform = `translateX(-${galIdx * GSLIDES() * w}px)`;
+  document.querySelectorAll('#galDots .c-dot').forEach((d, i) => d.classList.toggle('active', i === galIdx));
+}
+
+function galMove(dir) {
+  const images = galImages;
+  const pages = Math.ceil(images.length / GSLIDES());
+  galIdx = Math.max(0, Math.min(galIdx + dir, pages - 1));
+  setGalTransform(images);
+}
+function galGoTo(i) { galIdx = i; setGalTransform(galImages); }
+
+// Filter
+document.getElementById('galleryFilters').addEventListener('click', e => {
+  if (!e.target.classList.contains('g-filter')) return;
+  document.querySelectorAll('.g-filter').forEach(b => b.classList.remove('active'));
+  e.target.classList.add('active');
+  const cat = e.target.dataset.cat;
+  galImages = cat === 'all' ? [...galleryImages] : galleryImages.filter(g => g.cat === cat);
+  renderGallery(galImages);
+});
+
+renderGallery(galleryImages);
+
+function viewAllImages() {
+  document.querySelector('[data-cat="all"]').click();
+  document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+}
+
+/* ==============================
+   LIGHTBOX
+============================== */
+let lbImages = [];
+function openLightbox(idx, images) {
+  lbImages = images;
+  lightboxIdx = idx;
+  document.getElementById('lightboxImg').src = images[idx].url;
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e) {
+  if (e && e.target !== document.getElementById('lightbox') && e.target.tagName !== 'DIV') return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lightboxNav(dir) {
+  lightboxIdx = (lightboxIdx + dir + lbImages.length) % lbImages.length;
+  document.getElementById('lightboxImg').src = lbImages[lightboxIdx].url;
+}
+document.addEventListener('keydown', e => {
+  if (document.getElementById('lightbox').classList.contains('open')) {
+    if (e.key === 'ArrowRight') lightboxNav(1);
+    if (e.key === 'ArrowLeft') lightboxNav(-1);
+    if (e.key === 'Escape') { document.getElementById('lightbox').classList.remove('open'); document.body.style.overflow = ''; }
+  }
+});
+
+/* ==============================
+   YOUTUBE CAROUSEL
+============================== */
+let ytIdx = 0;
+const YT_SLIDES = () => window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+const YT_TOTAL = 6;
+const YT_PAGES = () => Math.ceil(YT_TOTAL / YT_SLIDES());
+
+(function initYtDots() {
+  const dots = document.getElementById('ytDots');
+  for (let i = 0; i < Math.ceil(YT_TOTAL / 3); i++) {
+    dots.innerHTML += `<div class="c-dot ${i === 0 ? 'active' : ''}" onclick="ytGoTo(${i})"></div>`;
+  }
+})();
+
+function ytMove(dir) {
+  const pages = YT_PAGES();
+  ytIdx = Math.max(0, Math.min(ytIdx + dir, pages - 1));
+  setYtTransform();
+}
+function ytGoTo(i) { ytIdx = i; setYtTransform(); }
+function setYtTransform() {
+  const track = document.getElementById('ytTrack');
+  const slides = track.querySelectorAll('.yt-slide');
+  if (!slides.length) return;
+  const w = slides[0].offsetWidth + 24;
+  track.style.transform = `translateX(-${ytIdx * YT_SLIDES() * w}px)`;
+  document.querySelectorAll('#ytDots .c-dot').forEach((d, i) => d.classList.toggle('active', i === ytIdx));
+}
+
+/* ==============================
+   TESTIMONIALS
+============================== */
+let testiIdx = 0;
+const T_SLIDES = () => window.innerWidth < 768 ? 1 : window.innerWidth < 1024 ? 2 : 3;
+
+(function renderTestimonials() {
+  const track = document.getElementById('testiTrack');
+  const dots = document.getElementById('testiDots');
+  testimonials.forEach(t => {
+    track.innerHTML += `
+      <div class="testi-slide">
+        <div class="testi-card">
+          <div class="testi-stars">${'★'.repeat(t.stars)}</div>
+          <p class="testi-text">"${t.text}"</p>
+          <div class="testi-author">
+            <div class="testi-avatar">${t.avatar}</div>
+            <div><div class="testi-name">${t.name}</div><div class="testi-loc">${t.loc}</div></div>
+          </div>
+        </div>
+      </div>`;
+  });
+  const pages = Math.ceil(testimonials.length / 3);
+  for (let i = 0; i < pages; i++) {
+    dots.innerHTML += `<div class="c-dot ${i === 0 ? 'active' : ''}" onclick="testiGoTo(${i})"></div>`;
+  }
+})();
+
+function testiMove(dir) {
+  const pages = Math.ceil(testimonials.length / T_SLIDES());
+  testiIdx = Math.max(0, Math.min(testiIdx + dir, pages - 1));
+  setTestiTransform();
+}
+function testiGoTo(i) { testiIdx = i; setTestiTransform(); }
+function setTestiTransform() {
+  const track = document.getElementById('testiTrack');
+  const slides = track.querySelectorAll('.testi-slide');
+  if (!slides.length) return;
+  const w = slides[0].offsetWidth + 24;
+  track.style.transform = `translateX(-${testiIdx * T_SLIDES() * w}px)`;
+  document.querySelectorAll('#testiDots .c-dot').forEach((d, i) => d.classList.toggle('active', i === testiIdx));
+}
+
+/* ==============================
+   BOOKING FORM + WHATSAPP
+============================== */
+// Set min date to today
+document.getElementById('fdate').min = new Date().toISOString().split('T')[0];
+
+function submitBooking(e) {
+  e.preventDefault();
+  const name    = document.getElementById('fname').value.trim();
+  const phone   = document.getElementById('fphone').value.trim();
+  const date    = document.getElementById('fdate').value;
+  const time    = document.getElementById('ftime').value;
+  const service = document.getElementById('fservice').value;
+  const notes   = document.getElementById('fnotes').value.trim();
+
+  const d = new Date(date);
+  const dateStr = d.toLocaleDateString('en-IN', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  const msg = encodeURIComponent(
+`🏥 *New Appointment Request*
+━━━━━━━━━━━━━━━━━
+👤 *Patient:* ${name}
+📞 *Contact:* ${phone}
+📅 *Date:* ${dateStr}
+⏰ *Time:* ${time}
+🩺 *Concern:* ${service}
+${notes ? `📝 *Notes:* ${notes}` : ''}
+━━━━━━━━━━━━━━━━━
+Please confirm this appointment. Thank you!`
+  );
+
+  // Doctor's WhatsApp number — REPLACE with actual number
+  const doctorNumber = '919876543210';
+  const waURL = `https://wa.me/${doctorNumber}?text=${msg}`;
+
+  // Show success message
+  document.getElementById('successMsg').classList.add('show');
+  document.getElementById('bookingForm').style.display = 'none';
+
+  // Open WhatsApp
+  setTimeout(() => { window.open(waURL, '_blank'); }, 600);
+}
+
+/* ==============================
+   MOBILE MENU
+============================== */
+function toggleMenu() {
+  document.getElementById('mobileNav').classList.toggle('open');
+}
+
+/* ==============================
+   SCROLL ANIMATIONS
+============================== */
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.service-card, .testi-card, .booking-form-card').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = 'opacity .5s ease, transform .5s ease';
+  obs.observe(el);
+});
+
+/* ==============================
+   RESIZE HANDLERS
+============================== */
+window.addEventListener('resize', () => {
+  setGalTransform(galImages);
+  setYtTransform();
+  setTestiTransform();
+});
+</script>
+</body>
+</html>
